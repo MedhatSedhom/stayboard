@@ -1,0 +1,11 @@
+<h1>Properties</h1>
+<div class="grid">
+  <% @properties.each do |property| %>
+    <div class="card">
+      <h3><%= link_to property.name, property %></h3>
+      <div class="muted"><%= property.city %>, <%= property.country %></div>
+      <p><%= property.description %></p>
+      <div class="muted"><%= pluralize property.units.size, "unit" %></div>
+    </div>
+  <% end %>
+</div>

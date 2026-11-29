@@ -1,0 +1,23 @@
+<h1>New booking</h1>
+<%= form_with model: @booking, class: "card" do |f| %>
+  <% errors = @guest.errors.full_messages + @booking.errors.full_messages %>
+  <% if errors.any? %>
+    <div class="errors"><ul><% errors.each do |m| %><li><%= m %></li><% end %></ul></div>
+  <% end %>
+  <div class="grid">
+    <div class="field"><%= f.label :unit_id, "Unit" %>
+      <%= f.select :unit_id, Unit.includes(:property).order("properties.name", :name).references(:property).map { |u| ["#{u.property.name} · #{u.name} (sleeps #{u.capacity})", u.id] } %></div>
+    <div class="field"><%= f.label :check_in %><%= f.date_field :check_in %></div>
+    <div class="field"><%= f.label :check_out %><%= f.date_field :check_out %></div>
+    <div class="field"><%= f.label :guests_count, "Guests" %><%= f.number_field :guests_count, min: 1 %></div>
+  </div>
+  <%= fields_for :guest, @guest do |g| %>
+    <div class="grid">
+      <div class="field"><%= g.label :first_name %><%= g.text_field :first_name %></div>
+      <div class="field"><%= g.label :last_name %><%= g.text_field :last_name %></div>
+      <div class="field"><%= g.label :email %><%= g.email_field :email %></div>
+      <div class="field"><%= g.label :phone %><%= g.telephone_field :phone %></div>
+    </div>
+  <% end %>
+  <%= f.submit "Create booking" %>
+<% end %>

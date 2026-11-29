@@ -1,0 +1,11 @@
+<h1>Bookings</h1>
+<p class="actions">
+  <%= link_to "All", bookings_path, class: "btn #{'btn-secondary' if @status}" %>
+  <% Booking::STATUSES.each do |s| %>
+    <%= link_to s.humanize, bookings_path(status: s), class: "btn #{'btn-secondary' unless @status == s}" %>
+  <% end %>
+</p>
+<table>
+  <thead><tr><th>Ref</th><th>Guest</th><th>Unit</th><th>Dates</th><th>Total</th><th>Status</th></tr></thead>
+  <tbody><%= render partial: "row", collection: @bookings, as: :booking %></tbody>
+</table>

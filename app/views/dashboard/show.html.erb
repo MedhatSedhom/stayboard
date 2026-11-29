@@ -1,0 +1,25 @@
+<% content_for :title, "Dashboard · Stayboard" %>
+<h1>Today, <%= l @today, format: :long %></h1>
+<div class="grid">
+  <div class="card"><div class="muted">Arrivals today</div><div class="stat"><%= @arrivals.size %></div></div>
+  <div class="card"><div class="muted">Departures today</div><div class="stat"><%= @departures.size %></div></div>
+  <div class="card"><div class="muted">Upcoming bookings</div><div class="stat"><%= Booking.upcoming.count %></div></div>
+</div>
+
+<h2>Occupancy, next 30 days</h2>
+<div class="grid">
+  <% @properties.each do |property| %>
+    <% rate = property.occupancy_rate %>
+    <div class="card">
+      <strong><%= link_to property.name, property %></strong>
+      <div class="muted"><%= property.units.size %> units · <%= rate %>%</div>
+      <div class="bar"><span style="width: <%= rate %>%"></span></div>
+    </div>
+  <% end %>
+</div>
+
+<h2>Next arrivals</h2>
+<table>
+  <thead><tr><th>Ref</th><th>Guest</th><th>Unit</th><th>Dates</th><th>Total</th><th>Status</th></tr></thead>
+  <tbody><%= render partial: "bookings/row", collection: @upcoming, as: :booking %></tbody>
+</table>

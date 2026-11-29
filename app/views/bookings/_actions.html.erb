@@ -1,0 +1,6 @@
+<div id="<%= dom_id(booking, :actions) %>" class="actions">
+  <% Booking::TRANSITIONS.fetch(booking.status).each do |next_status| %>
+    <%= button_to next_status.humanize, transition_booking_path(booking, status: next_status), method: :patch,
+          class: next_status == "cancelled" ? "btn btn-secondary" : "btn" %>
+  <% end %>
+</div>

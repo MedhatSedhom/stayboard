@@ -1,0 +1,23 @@
+<h1><%= @property.name %></h1>
+<p class="muted"><%= @property.city %>, <%= @property.country %> · Occupancy next 30 days: <%= @property.occupancy_rate %>%</p>
+<p><%= @property.description %></p>
+
+<h2>Units</h2>
+<table>
+  <thead><tr><th>Name</th><th>Type</th><th>Sleeps</th><th>Nightly rate</th><th></th></tr></thead>
+  <tbody>
+    <% @units.each do |unit| %>
+      <tr>
+        <td><%= unit.name %></td><td><%= unit.kind.humanize %></td><td><%= unit.capacity %></td>
+        <td><%= euros unit.nightly_rate_cents %></td>
+        <td><%= link_to "Book", new_booking_path(unit_id: unit.id) %></td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<h2>Upcoming bookings</h2>
+<table>
+  <thead><tr><th>Ref</th><th>Guest</th><th>Unit</th><th>Dates</th><th>Total</th><th>Status</th></tr></thead>
+  <tbody><%= render partial: "bookings/row", collection: @bookings, as: :booking %></tbody>
+</table>

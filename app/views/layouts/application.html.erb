@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Stayboard" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+  <body>
+    <header class="topbar">
+      <%= link_to "🏕 Stayboard", root_path, class: "brand" %>
+      <nav>
+        <%= link_to "Dashboard", root_path %>
+        <%= link_to "Properties", properties_path %>
+        <%= link_to "Bookings", bookings_path %>
+        <%= link_to "New booking", new_booking_path, class: "btn" %>
+      </nav>
+    </header>
+    <main>
+      <% flash.each do |type, msg| %>
+        <div class="flash flash-<%= type %>"><%= msg %></div>
+      <% end %>
+      <%= yield %>
+    </main>
+  </body>
+</html>
