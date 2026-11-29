@@ -1,0 +1,8 @@
+<tr id="<%= dom_id(booking) %>">
+  <td><%= link_to booking.reference, booking %></td>
+  <td><%= booking.guest.full_name %></td>
+  <td><%= booking.unit.property.name %> · <%= booking.unit.name %></td>
+  <td><%= l booking.check_in, format: :short %> → <%= l booking.check_out, format: :short %></td>
+  <td><%= euros booking.total_cents %></td>
+  <td><%= status_badge booking %></td>
+</tr>

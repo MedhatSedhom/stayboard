@@ -1,0 +1,2 @@
+<%= turbo_stream.replace dom_id(@booking, :status) do %><%= status_badge @booking %><% end %>
+<%= turbo_stream.replace dom_id(@booking, :actions), partial: "bookings/actions", locals: { booking: @booking } %>

@@ -1,0 +1,23 @@
+<h1>Booking <%= @booking.reference %> <%= status_badge @booking %></h1>
+<div class="grid">
+  <div class="card">
+    <h3>Guest</h3>
+    <p><%= @booking.guest.full_name %><br><%= @booking.guest.email %><br><%= @booking.guest.phone %></p>
+  </div>
+  <div class="card">
+    <h3>Stay</h3>
+    <p><%= link_to @booking.unit.property.name, @booking.unit.property %> · <%= @booking.unit.name %><br>
+       <%= l @booking.check_in, format: :long %> → <%= l @booking.check_out, format: :long %><br>
+       <%= pluralize @booking.nights, "night" %>, <%= pluralize @booking.guests_count, "guest" %></p>
+  </div>
+  <div class="card">
+    <h3>Price</h3>
+    <% q = PriceCalculator.new(unit: @booking.unit, check_in: @booking.check_in, check_out: @booking.check_out).breakdown %>
+    <p>Nights: <%= euros q[:nightly_cents] %><br>
+       <% if q[:discount_cents].positive? %>Long-stay discount: −<%= euros q[:discount_cents] %><br><% end %>
+       Cleaning: <%= euros q[:cleaning_fee_cents] %><br>
+       <strong>Total: <%= euros @booking.total_cents %></strong></p>
+  </div>
+</div>
+<h3>Update status</h3>
+<%= render "actions", booking: @booking %>
